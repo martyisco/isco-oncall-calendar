@@ -1,4 +1,5 @@
 import { resolveTheme, setTheme } from "./theme.mjs";
+import { removeExpiredMonthRows } from "./month-visibility.mjs";
 
 const timeZone = "America/New_York";
 const storageKey = "isco-oncall-theme";
@@ -77,8 +78,14 @@ function render(schedule) {
     const key = monthKey(block);
     months.set(key, [...(months.get(key) || []), block]);
   }
-  document.getElementById("schedule").innerHTML = [...months.entries()]
-    .map(([month, blocks]) => `<section class="month"><h3>${month}</h3><div class="blocks">${blocks.map(renderBlock).join("")}</div></section>`)
+  const monthEntries = [...months.entries()].map(([month, blocks]) => ({
+    month,
+    blocks,
+    firstBlockStart: blocks[0].start,
+  }));
+  const visibleMonths = removeExpiredMonthRows(monthEntries, new Date(), 3, timeZone);
+  document.getElementById("schedule").innerHTML = visibleMonths
+    .map(({ month, blocks }) => `<section class="month"><h3>${month}</h3><div class="blocks">${blocks.map(renderBlock).join("")}</div></section>`)
     .join("");
 }
 

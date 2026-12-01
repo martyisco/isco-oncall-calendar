@@ -80,7 +80,7 @@ python3 scripts/publish_schedule.py \
   --months-ahead 6
 ```
 
-It reads the authoritative private YAML, creates coverage through the end of the month six months ahead, and overwrites the KV key `schedule`.
+It reads the authoritative private YAML, creates coverage through the end of the month six months ahead, and overwrites the KV key `schedule`. The browser displays the schedule in three-month rows and automatically removes a completed row once its final month is two calendar months behind the current Eastern Time month.
 
 Run it immediately after an authorized rotation change and monthly at the beginning of each month.
 
